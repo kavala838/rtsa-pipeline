@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "LogEvent",
+  "namespace": "com.vk.rtsa.avro",
+  "fields": [
+    {"name": "timestamp", "type": "long"},
+    {"name": "app",       "type": "string"},
+    {"name": "region",    "type": "string"},
+    {"name": "level",     "type": {"type":"enum","name":"Level","symbols":["TRACE","DEBUG","INFO","WARN","ERROR"]}},
+    {"name": "message",   "type": "string"},
+    {"name": "traceId",   "type": ["null","string"], "default": null},
+    {"name": "spanId",    "type": ["null","string"], "default": null},
+    {"name": "latencyMs", "type": ["null","int"],    "default": null}
+  ]
+}
