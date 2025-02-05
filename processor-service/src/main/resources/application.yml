@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: processor-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    properties:
+      schema.registry.url: ${REGISTRY_URL:http://localhost:8085/apis/registry/v2}
+      auto.register.schemas: true
+      apicurio.registry.use.id: false
+
+app:
+  topics:
+    raw: logs.raw
+    agg: logs.agg.error_rate
+
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  endpoint.health.probes.enabled: true
