@@ -74,27 +74,40 @@ flowchart TD
 
   classDef box fill:#282c34,stroke:#61dafb,color:#fff,stroke-width:1px;
   class ING,PROC,QRY,GATE,ALERT,ES,REDIS,PROM,GRAF,UI,ZIP box;
+```
 
 
   # Project Structure
 
   rtsa-pipeline/
+  
 ├── build.gradle.kts
+
 ├── settings.gradle.kts
+
 ├── docker-compose.yml
+
 ├── common/                   # Shared Avro schemas
+
 ├── ingestion-service/         # Kafka Producer microservice
+
 ├── processor-service/         # Kafka Streams aggregator
+
 ├── query-service/             # Search + SSE metrics (Redis cache)
+
 ├── gateway-service/           # API Gateway + Redis rate limiter
+
 ├── alerting-service/          # Alert threshold detector
+
 ├── dashboard-frontend/        # React + Ant Design dashboard
+
 ├── infra/                     # Prometheus config, Grafana dashboards
+
 └── docs/                      # Architecture & screenshots
 
 
 # Core Competencies — The Talent Section
- ##Distributed Systems & Architecture
+ ## Distributed Systems & Architecture
 
 Designed with Kafka as the central event backbone (partitioned by app|region, replicated for fault tolerance)
 
